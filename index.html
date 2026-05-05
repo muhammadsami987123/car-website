@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velocité — Luxury Cars for Sale</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+
+<div id="nav-container"></div>
+
+<!-- LIVE TICKER -->
+<div class="fixed top-[72px] left-0 right-0 z-40 bg-gradient-to-r from-amber-500/90 via-amber-400/90 to-amber-500/90 overflow-hidden h-8 flex items-center backdrop-blur-md">
+  <div class="ticker whitespace-nowrap text-black font-semibold text-sm flex items-center gap-8">
+    <span class="flex items-center gap-2"><span class="live-dot"></span>LIVE</span>
+    <span>🏎️ New arrival: Pagani Huayra · $2.8M</span>
+    <span>•</span>
+    <span>⚡ Tesla Model S Plaid SOLD in Dubai</span>
+    <span>•</span>
+    <span>🔥 Lamborghini Urus — 3 left in stock</span>
+    <span>•</span>
+    <span>💎 Bugatti Chiron available for inspection</span>
+    <span>•</span>
+    <span>🚗 30+ premium cars ready to ship worldwide</span>
+  </div>
+</div>
+
+<!-- HERO SLIDER (LIVE EFFECTS) -->
+<section id="heroSlider" class="relative min-h-screen flex items-center pt-28 overflow-hidden">
+  <!-- Animated slide backgrounds -->
+  <div class="absolute inset-0">
+    <div class="slide active" data-slide="0">
+      <img src="https://images.unsplash.com/photo-1631295868223-63265b40d9e4?w=1920" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/40"></div>
+    </div>
+    <div class="slide" data-slide="1">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/40"></div>
+    </div>
+    <div class="slide" data-slide="2">
+      <img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=1920" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/40"></div>
+    </div>
+    <div class="slide" data-slide="3">
+      <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1920" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/40"></div>
+    </div>
+  </div>
+
+  <!-- Floating particles -->
+  <div id="particles" class="absolute inset-0 pointer-events-none"></div>
+
+  <!-- Grid + Spotlight overlays -->
+  <div class="absolute inset-0 grid-bg opacity-30"></div>
+  <div class="absolute inset-0 spotlight"></div>
+  <div class="absolute top-1/4 -right-40 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-3xl"></div>
+
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center relative z-10 w-full">
+    <!-- Slide content -->
+    <div id="slideContent" class="parallax-layer" data-depth="20">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400/10 border border-amber-400/30 mb-6 backdrop-blur">
+        <span class="live-dot"></span>
+        <span class="text-amber-400 text-sm font-medium" id="slideTag">2026 Collection — Live Now</span>
+      </div>
+      <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-6">
+        <span id="slideTitle1">Drive the</span><br>
+        <span class="gradient-text" id="slideTitle2">Extraordinary</span>
+      </h1>
+      <p id="slideDesc" class="text-xl text-white/70 max-w-lg leading-relaxed mb-8">
+        Discover an exclusive collection of the world's most coveted automobiles. Performance, luxury, and craftsmanship redefined.
+      </p>
+      <div class="flex flex-wrap gap-4 mb-12">
+        <a href="inventory.html" class="btn-shine px-8 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 text-black font-bold hover:shadow-2xl hover:shadow-amber-500/40 transition-all transform hover:-translate-y-1">
+          Explore Collection →
+        </a>
+        <a href="services.html" class="px-8 py-4 rounded-xl border border-white/20 text-white font-semibold hover:bg-white/5 hover:border-amber-400/50 transition-all backdrop-blur">
+          Book Test Drive
+        </a>
+      </div>
+      <div class="grid grid-cols-3 gap-6 max-w-md">
+        <div><div class="text-4xl font-bold gradient-text counter" data-target="30">0</div><div class="text-white/60 text-sm mt-1">Premium Cars</div></div>
+        <div><div class="text-4xl font-bold gradient-text counter" data-target="15">0</div><div class="text-white/60 text-sm mt-1">Top Brands</div></div>
+        <div><div class="text-4xl font-bold gradient-text counter" data-target="50">0</div><div class="text-white/60 text-sm mt-1">Countries</div></div>
+      </div>
+
+      <!-- Slide controls -->
+      <div class="flex items-center gap-3 mt-12">
+        <button id="prevSlide" class="w-12 h-12 rounded-full border border-white/20 hover:bg-amber-400 hover:text-black flex items-center justify-center backdrop-blur transition-all"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
+        <div class="flex gap-2 px-3" id="slideDots">
+          <div class="slide-dot active" data-go="0"></div>
+          <div class="slide-dot" data-go="1"></div>
+          <div class="slide-dot" data-go="2"></div>
+          <div class="slide-dot" data-go="3"></div>
+        </div>
+        <button id="nextSlide" class="w-12 h-12 rounded-full border border-white/20 hover:bg-amber-400 hover:text-black flex items-center justify-center backdrop-blur transition-all"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Floating featured card -->
+    <div class="hidden lg:block parallax-layer" data-depth="40">
+      <div class="relative float">
+        <div class="absolute inset-0 bg-gradient-to-br from-amber-400/40 to-transparent rounded-3xl blur-3xl"></div>
+        <div id="heroCard" class="relative card-3d p-6 rounded-3xl bg-gradient-to-br from-zinc-900/90 to-zinc-950/90 backdrop-blur-xl border border-amber-400/30 shadow-2xl shadow-amber-500/30">
+          <div class="card-3d-inner">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-amber-400 text-black text-xs font-bold">FEATURED</span>
+              <div class="flex items-center gap-1 text-xs text-amber-400"><span class="live-dot"></span>LIVE</div>
+            </div>
+            <img id="heroCardImg" src="https://images.unsplash.com/photo-1631295868223-63265b40d9e4?w=600" class="w-full aspect-[4/3] object-cover rounded-2xl mb-4">
+            <div class="text-white/50 text-xs mb-1" id="heroCardBrand">Lamborghini · 2024</div>
+            <h3 class="font-display text-2xl font-bold mb-2" id="heroCardName">Huracán EVO</h3>
+            <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+              <div class="p-2 rounded-lg bg-white/5"><div class="text-amber-400 font-bold text-sm" id="heroCardHp">631 HP</div><div class="text-white/40 text-xs">Power</div></div>
+              <div class="p-2 rounded-lg bg-white/5"><div class="text-amber-400 font-bold text-sm" id="heroCardFuel">Petrol</div><div class="text-white/40 text-xs">Fuel</div></div>
+              <div class="p-2 rounded-lg bg-white/5"><div class="text-amber-400 font-bold text-sm" id="heroCardYear">2024</div><div class="text-white/40 text-xs">Year</div></div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-white/10">
+              <div>
+                <div class="text-white/40 text-xs">Starting from</div>
+                <div class="text-2xl font-bold gradient-text" id="heroCardPrice">$248,295</div>
+              </div>
+              <a href="#" id="heroCardLink" class="w-12 h-12 rounded-xl bg-amber-400 text-black hover:scale-110 flex items-center justify-center transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 text-xs flex flex-col items-center gap-2 animate-bounce">
+    <span>SCROLL</span>
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+  </div>
+</section>
+
+<!-- BRANDS MARQUEE -->
+<section class="py-12 border-y border-white/10 bg-black/40 overflow-hidden">
+  <div class="flex items-center gap-16 marquee whitespace-nowrap">
+    <span class="text-3xl font-display text-white/40 hover:text-amber-400 transition-colors">Lamborghini</span>
+    <span class="text-3xl font-display text-white/40">•</span>
+    <span class="text-3xl font-display text-white/40 hover:text-amber-400 transition-colors">Ferrari</span>
+    <span class="text-3xl font-display text-white/40">•</span>
+    <span class="text-3xl font-display text-white/40 hover:text-amber-400 transition-colors">Porsche</span>
+    <span class="text-3xl font-display text-white/40">•</span>
+    <span class="text-3xl font-display text-white/40 hover:text-amber-400 transition-colors">Bugatti</span>
+    <span class="text-3xl font-display text-white/40">•</span>
+    <span class="text-3xl font-display text-white/40 hover:text-amber-400 transition-colors">Bentley</span>
+    <span class="text-3xl font-display text-white/40">•</span>
+    <span class="text-3xl font-display text-white/40 hover:text-amber-400 transition-colors">Rolls-Royce</span>
+    <span class="text-3xl font-display text-white/40">•</span>
+    <span class="text-3xl font-display text-white/40 hover:text-amber-400 transition-colors">McLaren</span>
+    <span class="text-3xl font-display text-white/40">•</span>
+    <span class="text-3xl font-display text-white/40 hover:text-amber-400 transition-colors">Aston Martin</span>
+    <span class="text-3xl font-display text-white/40">•</span>
+    <span class="text-3xl font-display text-white/40 hover:text-amber-400 transition-colors">Pagani</span>
+    <span class="text-3xl font-display text-white/40">•</span>
+  </div>
+</section>
+
+<!-- LIVE AUTO-SCROLLING CARS SLIDER -->
+<section class="py-20 overflow-hidden border-y border-white/10 bg-black/40">
+  <div class="max-w-7xl mx-auto px-6 mb-10 flex items-center justify-between">
+    <div>
+      <div class="flex items-center gap-2 mb-2"><span class="live-dot"></span><span class="text-amber-400 text-xs font-bold tracking-widest">LIVE INVENTORY</span></div>
+      <h2 class="font-display text-4xl md:text-5xl font-bold">Cars Moving <span class="gradient-text">Now</span></h2>
+    </div>
+    <a href="inventory.html" class="hidden md:inline text-amber-400 font-semibold hover:gap-3 items-center gap-2 transition-all">View All →</a>
+  </div>
+  <div class="relative">
+    <div class="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-zinc-950 to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-zinc-950 to-transparent z-10 pointer-events-none"></div>
+    <div id="liveSlider" class="cars-slider"></div>
+  </div>
+</section>
+
+<!-- FEATURED CARS -->
+<section class="py-24 px-6 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4">
+      <div>
+        <div class="text-amber-400 font-semibold mb-3 tracking-widest text-sm">FEATURED COLLECTION</div>
+        <h2 class="font-display text-5xl md:text-6xl font-bold">Trending<br>Masterpieces</h2>
+      </div>
+      <a href="inventory.html" class="text-amber-400 font-semibold hover:gap-3 inline-flex items-center gap-2 transition-all">View All Cars →</a>
+    </div>
+    <div id="featuredGrid" class="grid lg:grid-cols-3 md:grid-cols-2 gap-8"></div>
+  </div>
+</section>
+
+<!-- CATEGORIES 3D -->
+<section class="py-24 px-6 bg-gradient-to-b from-zinc-950 to-black relative overflow-hidden">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="text-amber-400 font-semibold mb-3 tracking-widest text-sm">CATEGORIES</div>
+      <h2 class="font-display text-5xl md:text-6xl font-bold">Find Your <span class="gradient-text">Style</span></h2>
+    </div>
+    <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
+      <a href="inventory.html?cat=Supercar" class="card-3d group relative h-80 rounded-3xl overflow-hidden bg-gradient-to-br from-red-900/40 to-zinc-900 border border-red-500/20">
+        <img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=600" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        <div class="card-3d-inner relative z-10 h-full flex flex-col justify-end p-6">
+          <h3 class="font-display text-3xl font-bold mb-2">Supercars</h3>
+          <p class="text-white/70 text-sm">Pure adrenaline engineered</p>
+        </div>
+      </a>
+      <a href="inventory.html?cat=Luxury" class="card-3d group relative h-80 rounded-3xl overflow-hidden bg-gradient-to-br from-amber-900/40 to-zinc-900 border border-amber-500/20">
+        <img src="https://images.unsplash.com/photo-1631295868781-0e0c4c0e5b7d?w=600" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        <div class="card-3d-inner relative z-10 h-full flex flex-col justify-end p-6">
+          <h3 class="font-display text-3xl font-bold mb-2">Luxury</h3>
+          <p class="text-white/70 text-sm">Refined elegance defined</p>
+        </div>
+      </a>
+      <a href="inventory.html?cat=Electric" class="card-3d group relative h-80 rounded-3xl overflow-hidden bg-gradient-to-br from-cyan-900/40 to-zinc-900 border border-cyan-500/20">
+        <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        <div class="card-3d-inner relative z-10 h-full flex flex-col justify-end p-6">
+          <h3 class="font-display text-3xl font-bold mb-2">Electric</h3>
+          <p class="text-white/70 text-sm">Future of performance</p>
+        </div>
+      </a>
+      <a href="inventory.html?cat=SUV" class="card-3d group relative h-80 rounded-3xl overflow-hidden bg-gradient-to-br from-emerald-900/40 to-zinc-900 border border-emerald-500/20">
+        <img src="https://images.unsplash.com/photo-1520031441872-265e4ff70366?w=600" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        <div class="card-3d-inner relative z-10 h-full flex flex-col justify-end p-6">
+          <h3 class="font-display text-3xl font-bold mb-2">SUVs</h3>
+          <p class="text-white/70 text-sm">Power meets versatility</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="py-24 px-6">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+    <div>
+      <div class="text-amber-400 font-semibold mb-3 tracking-widest text-sm">WHY VELOCITÉ</div>
+      <h2 class="font-display text-5xl md:text-6xl font-bold mb-6">Excellence in Every <span class="gradient-text">Detail</span></h2>
+      <p class="text-white/70 text-lg mb-10 leading-relaxed">From hand-selected inventory to white-glove service, we deliver an automotive experience worthy of your aspirations.</p>
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/40 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-amber-400/10 flex items-center justify-center mb-3"><svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+          <h3 class="font-bold text-lg mb-2">Certified Authentic</h3>
+          <p class="text-white/60 text-sm">Every vehicle thoroughly inspected and verified.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/40 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-amber-400/10 flex items-center justify-center mb-3"><svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <h3 class="font-bold text-lg mb-2">Fast Delivery</h3>
+          <p class="text-white/60 text-sm">Worldwide shipping, doorstep delivery.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/40 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-amber-400/10 flex items-center justify-center mb-3"><svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <h3 class="font-bold text-lg mb-2">Best Pricing</h3>
+          <p class="text-white/60 text-sm">Competitive rates with flexible financing.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/40 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-amber-400/10 flex items-center justify-center mb-3"><svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg></div>
+          <h3 class="font-bold text-lg mb-2">24/7 Support</h3>
+          <p class="text-white/60 text-sm">Dedicated concierge service always available.</p>
+        </div>
+      </div>
+    </div>
+    <div class="relative">
+      <div class="absolute inset-0 bg-amber-400/20 blur-3xl rounded-full"></div>
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" alt="" class="relative rounded-3xl shadow-2xl">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-24 px-6 bg-black/40">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <div class="text-amber-400 font-semibold mb-3 tracking-widest text-sm">TESTIMONIALS</div>
+      <h2 class="font-display text-5xl md:text-6xl font-bold">What Owners <span class="gradient-text">Say</span></h2>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="card-3d p-8 rounded-3xl bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10">
+        <div class="card-3d-inner">
+          <div class="flex gap-1 mb-4">★★★★★</div>
+          <p class="text-white/80 mb-6 leading-relaxed">"The buying experience was flawless. From browsing to delivery, Velocité treated me like royalty. My Huracán is a dream."</p>
+          <div class="flex items-center gap-3">
+            <img src="https://i.pravatar.cc/100?img=12" class="w-12 h-12 rounded-full">
+            <div><div class="font-bold">James Mitchell</div><div class="text-white/50 text-sm">Lamborghini Owner</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-3d p-8 rounded-3xl bg-gradient-to-br from-zinc-900 to-zinc-950 border border-amber-400/30">
+        <div class="card-3d-inner">
+          <div class="flex gap-1 mb-4">★★★★★</div>
+          <p class="text-white/80 mb-6 leading-relaxed">"Found my dream Porsche 911 here. The team's expertise and transparent pricing made the process effortless and exciting."</p>
+          <div class="flex items-center gap-3">
+            <img src="https://i.pravatar.cc/100?img=32" class="w-12 h-12 rounded-full">
+            <div><div class="font-bold">Sophia Chen</div><div class="text-white/50 text-sm">Porsche Owner</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-3d p-8 rounded-3xl bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10">
+        <div class="card-3d-inner">
+          <div class="flex gap-1 mb-4">★★★★★</div>
+          <p class="text-white/80 mb-6 leading-relaxed">"Top-tier service. I've purchased three cars from Velocité and each time has exceeded expectations. Highly recommend."</p>
+          <div class="flex items-center gap-3">
+            <img src="https://i.pravatar.cc/100?img=45" class="w-12 h-12 rounded-full">
+            <div><div class="font-bold">Marcus Werner</div><div class="text-white/50 text-sm">Bentley Owner</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="relative order-2 lg:order-1">
+        <div class="absolute inset-0 bg-amber-400/20 blur-3xl rounded-full"></div>
+        <div class="card-3d relative">
+          <div class="card-3d-inner rounded-3xl overflow-hidden border-2 border-amber-400/30 shadow-2xl shadow-amber-500/30">
+            <img src="assets/founder.webp" alt="Muhammad Sami" class="w-full h-auto">
+          </div>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2">
+        <div class="text-amber-400 font-semibold mb-3 tracking-widest text-sm">FOUNDER'S NOTE</div>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Built by a <span class="gradient-text">Passionate Engineer</span></h2>
+        <p class="text-white/70 text-lg leading-relaxed mb-4">"Velocité is more than a marketplace — it's where craftsmanship meets technology. Every vehicle in our collection tells a story, and we're honored to help you write yours."</p>
+        <p class="text-white/60 mb-6">— Muhammad Sami, Founder & CEO</p>
+        <a href="about.html" class="inline-flex items-center gap-2 text-amber-400 font-semibold hover:gap-3 transition-all">Read his story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-24 px-6">
+  <div class="max-w-6xl mx-auto relative rounded-3xl overflow-hidden bg-gradient-to-br from-amber-500 to-amber-700 p-12 lg:p-20">
+    <div class="absolute inset-0 grid-bg opacity-20"></div>
+    <div class="relative z-10 grid lg:grid-cols-2 gap-8 items-center">
+      <div>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-black mb-4">Ready to Own Your Dream Car?</h2>
+        <p class="text-black/80 text-lg">Schedule a personalized consultation with our automotive experts today.</p>
+      </div>
+      <div class="flex flex-wrap gap-4 lg:justify-end">
+        <a href="contact.html" class="px-8 py-4 rounded-xl bg-black text-white font-bold hover:bg-zinc-800 transition-all shadow-2xl">Contact Us</a>
+        <a href="inventory.html" class="px-8 py-4 rounded-xl bg-white text-black font-bold hover:bg-zinc-100 transition-all">Browse Cars</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-container"></div>
+
+<script src="assets/cars.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(initHome, 150);
+});
+
+function initHome() {
+  // ====== HERO SLIDER ======
+  const slideData = [
+    { tag: '2026 Collection — Live Now', t1: 'Drive the', t2: 'Extraordinary', desc: "Discover an exclusive collection of the world's most coveted automobiles. Performance, luxury, and craftsmanship redefined.", car: carsData[0] },
+    { tag: 'Italian Excellence', t1: 'Power.', t2: 'Redefined.', desc: 'Hand-built in Maranello, every Ferrari is a symphony of engineering art and pure adrenaline.', car: carsData[1] },
+    { tag: 'German Precision', t1: 'Engineered to', t2: 'Perfection', desc: 'Where every millimeter and millisecond matters. Welcome to the legacy of unmatched performance.', car: carsData[2] },
+    { tag: 'Future of Driving', t1: 'Electric.', t2: 'Limitless.', desc: 'Silent. Lightning fast. Beautifully sustainable. The future is already on our showroom floor.', car: carsData[6] }
+  ];
+
+  let curSlide = 0;
+  let autoTimer;
+
+  const goTo = (i) => {
+    curSlide = (i + slideData.length) % slideData.length;
+    document.querySelectorAll('.slide').forEach((s, idx) => s.classList.toggle('active', idx === curSlide));
+    document.querySelectorAll('.slide-dot').forEach((d, idx) => d.classList.toggle('active', idx === curSlide));
+    const d = slideData[curSlide];
+    const content = document.getElementById('slideContent');
+    content.style.opacity = 0;
+    content.style.transform = 'translateY(20px)';
+    setTimeout(() => {
+      document.getElementById('slideTag').textContent = d.tag;
+      document.getElementById('slideTitle1').textContent = d.t1;
+      document.getElementById('slideTitle2').textContent = d.t2;
+      document.getElementById('slideDesc').textContent = d.desc;
+      document.getElementById('heroCardImg').src = d.car.image;
+      document.getElementById('heroCardBrand').textContent = `${d.car.brand} · ${d.car.year}`;
+      document.getElementById('heroCardName').textContent = d.car.name;
+      document.getElementById('heroCardHp').textContent = d.car.hp + ' HP';
+      document.getElementById('heroCardFuel').textContent = d.car.fuel;
+      document.getElementById('heroCardYear').textContent = d.car.year;
+      document.getElementById('heroCardPrice').textContent = fmt(d.car.price);
+      document.getElementById('heroCardLink').href = 'car-details.html?id=' + d.car.id;
+      content.style.opacity = 1;
+      content.style.transform = 'translateY(0)';
+    }, 300);
+  };
+
+  const startAuto = () => { autoTimer = setInterval(() => goTo(curSlide + 1), 6000); };
+  const stopAuto = () => clearInterval(autoTimer);
+
+  document.getElementById('nextSlide').addEventListener('click', () => { stopAuto(); goTo(curSlide + 1); startAuto(); });
+  document.getElementById('prevSlide').addEventListener('click', () => { stopAuto(); goTo(curSlide - 1); startAuto(); });
+  document.querySelectorAll('.slide-dot').forEach(d => d.addEventListener('click', e => { stopAuto(); goTo(+e.target.dataset.go); startAuto(); }));
+
+  startAuto();
+
+  // ====== PARTICLES ======
+  const pc = document.getElementById('particles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    p.style.animationDelay = Math.random() * 10 + 's';
+    pc.appendChild(p);
+  }
+
+  // ====== MOUSE PARALLAX ======
+  const hero = document.getElementById('heroSlider');
+  hero.addEventListener('mousemove', e => {
+    const rect = hero.getBoundingClientRect();
+    const cx = (e.clientX - rect.left - rect.width / 2) / rect.width;
+    const cy = (e.clientY - rect.top - rect.height / 2) / rect.height;
+    document.querySelectorAll('.parallax-layer').forEach(el => {
+      const depth = +el.dataset.depth || 20;
+      el.style.transform = `translate(${cx * depth}px, ${cy * depth}px)`;
+    });
+  });
+  hero.addEventListener('mouseleave', () => {
+    document.querySelectorAll('.parallax-layer').forEach(el => el.style.transform = '');
+  });
+
+  // ====== ANIMATED COUNTERS ======
+  const animateCounter = (el) => {
+    const target = +el.dataset.target;
+    let cur = 0;
+    const step = target / 50;
+    const tick = () => {
+      cur += step;
+      if (cur >= target) { el.textContent = target + '+'; return; }
+      el.textContent = Math.floor(cur);
+      requestAnimationFrame(tick);
+    };
+    tick();
+  };
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); counterObs.unobserve(e.target); }});
+  });
+  document.querySelectorAll('.counter').forEach(c => counterObs.observe(c));
+
+  // ====== LIVE AUTO-SCROLLING SLIDER ======
+  const liveCards = carsData.slice(0, 12);
+  const cardHTML = c => `
+    <a href="car-details.html?id=${c.id}" class="flex-shrink-0 w-80 group block rounded-3xl overflow-hidden bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 hover:border-amber-400/40 transition-all">
+      <div class="relative h-48 overflow-hidden">
+        <img src="${c.image}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-400 text-black text-xs font-bold">${c.condition}</div>
+        <div class="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 rounded-full bg-black/60 backdrop-blur text-xs"><span class="live-dot"></span></div>
+      </div>
+      <div class="p-5">
+        <div class="text-white/50 text-xs mb-1">${c.brand} • ${c.year}</div>
+        <h3 class="font-bold text-lg mb-2 group-hover:text-amber-400 transition-colors">${c.name}</h3>
+        <div class="flex items-center justify-between pt-3 border-t border-white/10">
+          <span class="text-xl font-bold gradient-text">${fmt(c.price)}</span>
+          <span class="text-amber-400 text-xs">${c.hp} HP</span>
+        </div>
+      </div>
+    </a>`;
+  // Duplicate for seamless infinite loop
+  document.getElementById('liveSlider').innerHTML = [...liveCards, ...liveCards].map(cardHTML).join('');
+
+  // ====== FEATURED CARS GRID ======
+  const featured = carsData.filter(c => c.featured).slice(0, 6);
+  document.getElementById('featuredGrid').innerHTML = featured.map(c => `
+    <a href="car-details.html?id=${c.id}" class="car-card card-3d group block rounded-3xl overflow-hidden bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 hover:border-amber-400/40 transition-all">
+      <div class="relative h-64 overflow-hidden bg-zinc-800">
+        <img src="${c.image}" alt="${c.name}" class="car-img w-full h-full object-cover">
+        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-amber-400 text-black text-xs font-bold">${c.condition}</div>
+        <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur text-white text-xs font-medium">${c.category}</div>
+      </div>
+      <div class="card-3d-inner p-6">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-white/50 text-sm">${c.brand} • ${c.year}</span>
+          <span class="text-amber-400 text-sm">${c.hp} HP</span>
+        </div>
+        <h3 class="font-display text-2xl font-bold mb-3 group-hover:text-amber-400 transition-colors">${c.name}</h3>
+        <div class="flex items-center justify-between pt-4 border-t border-white/10">
+          <div>
+            <div class="text-white/50 text-xs">Price</div>
+            <div class="text-2xl font-bold gradient-text">${fmt(c.price)}</div>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-amber-400/10 group-hover:bg-amber-400 group-hover:text-black flex items-center justify-center text-amber-400 transition-all"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></div>
+        </div>
+      </div>
+    </a>
+  `).join('');
+
+  // Smooth slide transition
+  const sc = document.getElementById('slideContent');
+  sc.style.transition = 'opacity 0.5s, transform 0.5s';
+}
+
+// Scroll fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

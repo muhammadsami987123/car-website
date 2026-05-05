@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory — Velocité</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-zinc-950 text-white">
+<div id="nav-container"></div>
+
+<!-- HEADER -->
+<section class="pt-32 pb-12 px-6 relative overflow-hidden">
+  <div class="absolute inset-0 spotlight"></div>
+  <div class="max-w-7xl mx-auto relative">
+    <div class="text-amber-400 font-semibold mb-3 tracking-widest text-sm">INVENTORY</div>
+    <h1 class="font-display text-5xl md:text-7xl font-bold mb-4">Our <span class="gradient-text">Collection</span></h1>
+    <p class="text-white/60 text-lg max-w-2xl">Browse 30 hand-picked premium vehicles from the world's finest manufacturers.</p>
+  </div>
+</section>
+
+<!-- FILTERS + GRID -->
+<section class="px-6 pb-24">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-[280px_1fr] gap-8">
+    <!-- Sidebar Filters -->
+    <aside class="space-y-6">
+      <div class="p-6 rounded-2xl bg-white/5 border border-white/10 sticky top-24">
+        <h3 class="font-bold text-lg mb-4">Filters</h3>
+
+        <div class="mb-6">
+          <label class="text-white/70 text-sm font-medium mb-2 block">Search</label>
+          <input id="searchInput" type="text" placeholder="Search car..." class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/10 focus:border-amber-400 focus:outline-none text-white placeholder-white/30">
+        </div>
+
+        <div class="mb-6">
+          <label class="text-white/70 text-sm font-medium mb-3 block">Category</label>
+          <div id="catFilters" class="space-y-2"></div>
+        </div>
+
+        <div class="mb-6">
+          <label class="text-white/70 text-sm font-medium mb-3 block">Brand</label>
+          <select id="brandFilter" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/10 focus:border-amber-400 text-white">
+            <option value="">All Brands</option>
+          </select>
+        </div>
+
+        <div class="mb-6">
+          <label class="text-white/70 text-sm font-medium mb-3 block">Condition</label>
+          <div class="flex gap-2">
+            <button data-cond="" class="cond-btn flex-1 py-2 rounded-lg bg-amber-400 text-black font-semibold">All</button>
+            <button data-cond="New" class="cond-btn flex-1 py-2 rounded-lg bg-zinc-900 border border-white/10 text-white/70">New</button>
+            <button data-cond="Used" class="cond-btn flex-1 py-2 rounded-lg bg-zinc-900 border border-white/10 text-white/70">Used</button>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <label class="text-white/70 text-sm font-medium mb-3 block">Max Price</label>
+          <input id="priceRange" type="range" min="50000" max="3000000" step="50000" value="3000000" class="w-full accent-amber-400">
+          <div class="flex justify-between text-xs text-white/50 mt-1">
+            <span>$50K</span><span id="priceLabel">$3M</span>
+          </div>
+        </div>
+
+        <button id="resetBtn" class="w-full py-3 rounded-xl border border-white/10 text-white/70 hover:bg-white/5 font-medium">Reset Filters</button>
+      </div>
+    </aside>
+
+    <!-- Cars Grid -->
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <div class="text-white/70"><span id="resultCount">30</span> cars found</div>
+        <select id="sortSelect" class="px-4 py-2 rounded-xl bg-zinc-900 border border-white/10 text-white">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="year-desc">Newest First</option>
+          <option value="hp-desc">Most Power</option>
+        </select>
+      </div>
+      <div id="carGrid" class="grid xl:grid-cols-3 md:grid-cols-2 gap-6"></div>
+      <div id="noResults" class="hidden text-center py-20">
+        <div class="text-6xl mb-4">🔍</div>
+        <h3 class="text-2xl font-bold mb-2">No cars match your filters</h3>
+        <p class="text-white/60">Try adjusting your search criteria.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-container"></div>
+<script src="assets/cars.js"></script>
+<script>
+let currentFilters = { cat: '', brand: '', cond: '', search: '', maxPrice: 3000000, sort: 'featured' };
+
+const params = new URLSearchParams(location.search);
+if (params.get('cat')) currentFilters.cat = params.get('cat');
+
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(init, 150);
+});
+
+function init() {
+  // Categories
+  const cats = [...new Set(carsData.map(c => c.category))];
+  document.getElementById('catFilters').innerHTML = `
+    <label class="flex items-center gap-2 cursor-pointer hover:text-amber-400"><input type="radio" name="cat" value="" ${!currentFilters.cat?'checked':''} class="accent-amber-400"><span>All Categories</span></label>
+    ${cats.map(c => `<label class="flex items-center gap-2 cursor-pointer hover:text-amber-400"><input type="radio" name="cat" value="${c}" ${currentFilters.cat===c?'checked':''} class="accent-amber-400"><span>${c}</span></label>`).join('')}
+  `;
+  document.querySelectorAll('input[name=cat]').forEach(r => r.addEventListener('change', e => { currentFilters.cat = e.target.value; render(); }));
+
+  // Brands
+  const brands = [...new Set(carsData.map(c => c.brand))].sort();
+  document.getElementById('brandFilter').innerHTML += brands.map(b => `<option value="${b}">${b}</option>`).join('');
+  document.getElementById('brandFilter').addEventListener('change', e => { currentFilters.brand = e.target.value; render(); });
+
+  // Condition buttons
+  document.querySelectorAll('.cond-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.cond-btn').forEach(x => { x.classList.remove('bg-amber-400','text-black'); x.classList.add('bg-zinc-900','border','border-white/10','text-white/70'); });
+    b.classList.add('bg-amber-400','text-black'); b.classList.remove('bg-zinc-900','border','border-white/10','text-white/70');
+    currentFilters.cond = b.dataset.cond; render();
+  }));
+
+  // Price
+  document.getElementById('priceRange').addEventListener('input', e => {
+    currentFilters.maxPrice = +e.target.value;
+    document.getElementById('priceLabel').textContent = '$' + (currentFilters.maxPrice/1000) + 'K';
+    render();
+  });
+
+  // Search
+  document.getElementById('searchInput').addEventListener('input', e => { currentFilters.search = e.target.value.toLowerCase(); render(); });
+
+  // Sort
+  document.getElementById('sortSelect').addEventListener('change', e => { currentFilters.sort = e.target.value; render(); });
+
+  // Reset
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    currentFilters = { cat: '', brand: '', cond: '', search: '', maxPrice: 3000000, sort: 'featured' };
+    location.href = 'inventory.html';
+  });
+
+  render();
+}
+
+function render() {
+  let cars = carsData.filter(c =>
+    (!currentFilters.cat || c.category === currentFilters.cat) &&
+    (!currentFilters.brand || c.brand === currentFilters.brand) &&
+    (!currentFilters.cond || c.condition === currentFilters.cond) &&
+    (!currentFilters.search || c.name.toLowerCase().includes(currentFilters.search) || c.brand.toLowerCase().includes(currentFilters.search)) &&
+    c.price <= currentFilters.maxPrice
+  );
+
+  const sortMap = {
+    'featured': (a,b) => b.featured - a.featured,
+    'price-asc': (a,b) => a.price - b.price,
+    'price-desc': (a,b) => b.price - a.price,
+    'year-desc': (a,b) => b.year - a.year,
+    'hp-desc': (a,b) => b.hp - a.hp,
+  };
+  cars.sort(sortMap[currentFilters.sort]);
+
+  document.getElementById('resultCount').textContent = cars.length;
+  document.getElementById('noResults').classList.toggle('hidden', cars.length > 0);
+
+  document.getElementById('carGrid').innerHTML = cars.map(c => `
+    <a href="car-details.html?id=${c.id}" class="car-card card-3d group block rounded-3xl overflow-hidden bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 hover:border-amber-400/40 transition-all">
+      <div class="relative h-56 overflow-hidden bg-zinc-800">
+        <img src="${c.image}" alt="${c.name}" class="car-img w-full h-full object-cover">
+        <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-400 text-black text-xs font-bold">${c.condition}</div>
+        <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur text-white text-xs">${c.category}</div>
+      </div>
+      <div class="card-3d-inner p-5">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-white/50 text-xs">${c.brand} • ${c.year}</span>
+          <span class="text-amber-400 text-xs font-semibold">${c.hp} HP</span>
+        </div>
+        <h3 class="font-display text-xl font-bold mb-3 group-hover:text-amber-400 transition-colors">${c.name}</h3>
+        <div class="flex items-center gap-3 mb-3 text-xs text-white/60">
+          <span>⛽ ${c.fuel}</span><span>•</span><span>${c.transmission}</span><span>•</span><span>${c.color}</span>
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-white/10">
+          <div class="text-2xl font-bold gradient-text">${fmt(c.price)}</div>
+          <div class="text-amber-400 text-sm font-semibold">View →</div>
+        </div>
+      </div>
+    </a>
+  `).join('');
+}
+</script>
+</body>
+</html>

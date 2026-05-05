@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Details — Velocité</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-zinc-950 text-white">
+<div id="nav-container"></div>
+
+<div id="detailContent" class="pt-24"></div>
+
+<div id="footer-container"></div>
+<script src="assets/cars.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const id = +new URLSearchParams(location.search).get('id') || 1;
+    const car = carsData.find(c => c.id === id) || carsData[0];
+    const related = carsData.filter(c => c.category === car.category && c.id !== car.id).slice(0, 3);
+
+    document.getElementById('detailContent').innerHTML = `
+      <section class="px-6 py-12">
+        <div class="max-w-7xl mx-auto">
+          <a href="inventory.html" class="text-white/60 hover:text-amber-400 inline-flex items-center gap-2 mb-6">← Back to Inventory</a>
+
+          <div class="grid lg:grid-cols-2 gap-12">
+            <div class="relative">
+              <div class="absolute inset-0 bg-amber-400/20 blur-3xl rounded-full"></div>
+              <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 aspect-[4/3]">
+                <img src="${car.image}" alt="${car.name}" class="w-full h-full object-cover">
+              </div>
+              <div class="grid grid-cols-4 gap-3 mt-4">
+                ${[1,2,3,4].map(i => `<div class="aspect-square rounded-xl overflow-hidden border border-white/10 hover:border-amber-400 cursor-pointer"><img src="${car.image}" class="w-full h-full object-cover opacity-70 hover:opacity-100"></div>`).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-amber-400 text-black text-xs font-bold">${car.condition}</span>
+                <span class="px-3 py-1 rounded-full bg-white/10 text-xs">${car.category}</span>
+                ${car.featured ? '<span class="px-3 py-1 rounded-full bg-red-500 text-xs font-bold">FEATURED</span>' : ''}
+              </div>
+              <div class="text-white/50 mb-2">${car.brand} • ${car.year}</div>
+              <h1 class="font-display text-5xl font-bold mb-6">${car.name}</h1>
+              <div class="flex items-baseline gap-3 mb-8">
+                <span class="text-5xl font-bold gradient-text">${fmt(car.price)}</span>
+                <span class="text-white/50 text-sm">+ taxes</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 mb-8">
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <div class="text-white/50 text-xs mb-1">Horsepower</div>
+                  <div class="font-bold text-xl">${car.hp} HP</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <div class="text-white/50 text-xs mb-1">Fuel Type</div>
+                  <div class="font-bold text-xl">${car.fuel}</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <div class="text-white/50 text-xs mb-1">Transmission</div>
+                  <div class="font-bold text-xl">${car.transmission}</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <div class="text-white/50 text-xs mb-1">Body</div>
+                  <div class="font-bold text-xl">${car.body}</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <div class="text-white/50 text-xs mb-1">Mileage</div>
+                  <div class="font-bold text-xl">${car.mileage.toLocaleString()} mi</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <div class="text-white/50 text-xs mb-1">Color</div>
+                  <div class="font-bold text-xl">${car.color}</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3 mb-8">
+                <a href="contact.html" class="btn-shine flex-1 px-6 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 text-black font-bold text-center hover:shadow-2xl hover:shadow-amber-500/40 transition-all">Buy Now</a>
+                <a href="contact.html" class="flex-1 px-6 py-4 rounded-xl border border-white/20 font-semibold text-center hover:bg-white/5 hover:border-amber-400">Test Drive</a>
+                <button class="w-14 h-14 rounded-xl border border-white/20 flex items-center justify-center hover:bg-white/5"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></button>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-gradient-to-br from-amber-500/10 to-transparent border border-amber-400/20">
+                <h3 class="font-bold mb-2">💎 Premium Benefits</h3>
+                <ul class="space-y-1 text-sm text-white/70">
+                  <li>✓ 12-month warranty included</li>
+                  <li>✓ Free first service</li>
+                  <li>✓ Worldwide shipping available</li>
+                  <li>✓ Flexible financing options</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="mt-16 grid lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+              <h2 class="font-display text-3xl font-bold mb-4">About This ${car.brand}</h2>
+              <p class="text-white/70 leading-relaxed mb-4">The ${car.name} represents the pinnacle of automotive excellence. With ${car.hp} horsepower and unmistakable ${car.brand} DNA, this ${car.year} ${car.body.toLowerCase()} delivers an unparalleled driving experience that combines blistering performance with refined luxury.</p>
+              <p class="text-white/70 leading-relaxed">Every detail has been meticulously crafted, from the hand-stitched ${car.color.toLowerCase()} finish to the precision-engineered ${car.fuel.toLowerCase()} powertrain. This is not just transportation—it's a statement of taste, success, and uncompromising standards.</p>
+
+              <h3 class="font-bold text-xl mt-8 mb-4">Key Features</h3>
+              <div class="grid sm:grid-cols-2 gap-3">
+                ${['Premium leather interior','Advanced driver assistance','Premium sound system','LED matrix headlights','Carbon fiber accents','Heated/cooled seats','360° camera system','Wireless charging'].map(f => `<div class="flex items-center gap-2 text-white/70"><svg class="w-5 h-5 text-amber-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>${f}</div>`).join('')}
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 h-fit">
+              <h3 class="font-bold text-lg mb-4">Need Help?</h3>
+              <div class="flex items-center gap-3 mb-4">
+                <img src="https://i.pravatar.cc/100?img=15" class="w-14 h-14 rounded-full">
+                <div>
+                  <div class="font-semibold">Alexandra Stone</div>
+                  <div class="text-xs text-white/50">Senior Sales Advisor</div>
+                </div>
+              </div>
+              <button class="w-full py-3 rounded-xl bg-amber-400 text-black font-bold mb-2">Call Now</button>
+              <button class="w-full py-3 rounded-xl border border-white/10 hover:bg-white/5 font-semibold">Send Message</button>
+            </div>
+          </div>
+
+          <!-- Related -->
+          <div class="mt-20">
+            <h2 class="font-display text-3xl font-bold mb-8">Similar Cars</h2>
+            <div class="grid lg:grid-cols-3 gap-6">
+              ${related.map(c => `
+                <a href="car-details.html?id=${c.id}" class="car-card card-3d group block rounded-3xl overflow-hidden bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 hover:border-amber-400/40 transition-all">
+                  <div class="relative h-56 overflow-hidden bg-zinc-800">
+                    <img src="${c.image}" class="car-img w-full h-full object-cover">
+                    <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-400 text-black text-xs font-bold">${c.condition}</div>
+                  </div>
+                  <div class="p-5">
+                    <div class="text-white/50 text-xs mb-1">${c.brand} • ${c.year}</div>
+                    <h3 class="font-display text-xl font-bold mb-3 group-hover:text-amber-400">${c.name}</h3>
+                    <div class="text-2xl font-bold gradient-text">${fmt(c.price)}</div>
+                  </div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }, 150);
+});
+</script>
+</body>
+</html>
